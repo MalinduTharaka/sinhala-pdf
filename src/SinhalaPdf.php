@@ -17,6 +17,7 @@ class SinhalaPdf
     protected array   $callbacks          = [];
     protected ?string $pageNumbers        = null;
     protected string  $pageNumberPosition = 'center';
+    protected ?array  $paperSize          = null;
 
     public function loadView(string $view, array $data = []): static
     {
@@ -30,10 +31,10 @@ class SinhalaPdf
         return $this;
     }
 
-    public function setPaper(string $format = 'A4', string $orientation = 'P'): static
+    /** Custom page size in millimetres, e.g. setPaperSize(52, 27) for a label. */
+    public function setPaperSize(float $width, float $height): static
     {
-        $this->format      = $format;
-        $this->orientation = strtoupper($orientation);
+        $this->paperSize = [$width, $height];
         return $this;
     }
 
@@ -255,10 +256,15 @@ class SinhalaPdf
     public function browsershot(): Browsershot
     {
         $b = Browsershot::html($this->buildHtml())
-            ->format($this->format ?? config('sinhala-pdf.paper'))
-            ->landscape(($this->orientation ?? config('sinhala-pdf.orientation')) === 'L')
             ->showBackground()
             ->timeout((int) config('sinhala-pdf.timeout'));
+
+        if ($this->paperSize) {
+            $b->paperSize($this->paperSize[0], $this->paperSize[1], 'mm');
+        } else {
+            $b->format($this->format ?? config('sinhala-pdf.paper'))
+                ->landscape(($this->orientation ?? config('sinhala-pdf.orientation')) === 'L');
+        }
 
         [$t, $r, $bm, $l] = $this->margins ?? config('sinhala-pdf.margins');
         $b->margins($t, $r, $bm, $l, 'mm');
