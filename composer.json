@@ -1,0 +1,52 @@
+{
+  "name": "msof/sinhala-pdf",
+  "description": "Laravel PDF generation with perfect Sinhala rendering, using Chromium (Browsershot).",
+  "keywords": [
+    "laravel",
+    "pdf",
+    "sinhala",
+    "sinhalese",
+    "browsershot",
+    "chromium",
+    "dompdf-alternative"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Your Name",
+      "email": "you@example.com"
+    }
+  ],
+  "require": {
+    "php": "^8.1",
+    "illuminate/support": "^10.0|^11.0|^12.0",
+    "spatie/browsershot": "^4.0|^5.0"
+  },
+  "require-dev": {
+    "orchestra/testbench": "*",
+    "phpunit/phpunit": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Msof\\SinhalaPdf\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Msof\\SinhalaPdf\\Tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Msof\\SinhalaPdf\\SinhalaPdfServiceProvider"
+      ],
+      "aliases": {
+        "SinhalaPdf": "Msof\\SinhalaPdf\\Facades\\SinhalaPdf"
+      }
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
+}
