@@ -54,7 +54,7 @@ If Node cannot find Puppeteer, add this to your `.env`. Get the path from `npm r
 
 ```env
 # Windows (use forward slashes)
-SINHALA_PDF_NODE_MODULES="C:/Users/YourName/AppData/Roaming/npm/node_modules"
+SINHALA_PDF_NODE_MODULES="C:/Users/PC/AppData/Roaming/npm/node_modules"
 
 # Linux / macOS
 SINHALA_PDF_NODE_MODULES=/usr/lib/node_modules
